@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/weeklytest
+    username: postgres
+    password: Shashank@123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    # Change in real deployment. For college project, keep in README and replace manually.
+    secret: "CHANGE_ME_SUPER_SECRET_please_change_this"
+    # Token validity (milliseconds).
+    expirationMs: 604800000 # 7 days
+

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group mb-3">
+            <a href="{{ url_for('faculty_dashboard') }}" class="list-group-item list-group-item-action">Dashboard</a>
+            <a href="{{ url_for('view_questions') }}" class="list-group-item list-group-item-action">View Questions</a>
+            <a href="{{ url_for('add_question') }}" class="list-group-item list-group-item-action">Add Question</a>
+            <a href="{{ url_for('schedule') }}" class="list-group-item list-group-item-action active">Create Schedule</a>
+            <a href="{{ url_for('results') }}" class="list-group-item list-group-item-action">View Results & Marks</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+                <h4>Auto-Generate Semester Quiz Schedule</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Note:</strong> Generating a new schedule will delete any existing schedule and previous quiz data.
+                </div>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Semester Start Date (First Quiz Date)</label>
+                        <input type="date" class="form-control" name="start_date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Number of Weeks</label>
+                        <input type="number" class="form-control" name="num_weeks" min="1" max="52" value="10" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Questions per Quiz</label>
+                        <input type="number" class="form-control" name="q_per_quiz" min="1" value="5" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-warning w-100" onclick="return confirm('Are you sure? This creates a new schedule and deletes the old one.')">
+                        Generate Weekly Quizzes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

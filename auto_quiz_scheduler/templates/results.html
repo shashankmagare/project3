@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group mb-3">
+            <a href="{{ url_for('faculty_dashboard') }}" class="list-group-item list-group-item-action">Dashboard</a>
+            <a href="{{ url_for('view_questions') }}" class="list-group-item list-group-item-action">View Questions</a>
+            <a href="{{ url_for('add_question') }}" class="list-group-item list-group-item-action">Add Question</a>
+            <a href="{{ url_for('schedule') }}" class="list-group-item list-group-item-action">Create Schedule</a>
+            <a href="{{ url_for('results') }}" class="list-group-item list-group-item-action active">View Results & Marks</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h2>Student Results & Internal Marks</h2>
+        <hr>
+        
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student Name</th>
+                        {% for q in quizzes %}
+                            <th>Week {{ q.week_no }}<br><small>{{ q.start_date }}</small></th>
+                        {% endfor %}
+                        <th class="bg-primary">Average %</th>
+                        <th class="bg-success">Internal Marks (out of 20)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in results %}
+                    <tr>
+                        <td><strong>{{ res.name }}</strong></td>
+                        {% for q in quizzes %}
+                            <td>{{ res.scores[q.week_no] }}</td>
+                        {% endfor %}
+                        <td class="table-primary fw-bold">{{ res.average }}%</td>
+                        <td class="table-success fw-bold">{{ res.internal_marks }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="100%" class="text-center">No results found or schedule not created yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

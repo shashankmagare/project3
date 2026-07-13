@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Student Dashboard</h2>
+        
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4>Available Weekly Quizzes</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Week No</th>
+                                <th>Start Date</th>
+                                <th>Status</th>
+                                <th>Score</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in quiz_data %}
+                            <tr>
+                                <td>Week {{ item.quiz.week_no }}</td>
+                                <td>{{ item.quiz.start_date }}</td>
+                                <td>
+                                    {% if item.attempt %}
+                                        <span class="badge bg-success">Completed</span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.attempt %}
+                                        <strong>{{ item.attempt.score }} / {{ item.attempt.max_score }}</strong>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.attempt %}
+                                        <button class="btn btn-secondary btn-sm" disabled>Attempted</button>
+                                    {% else %}
+                                        <a href="{{ url_for('take_quiz', quiz_id=item.quiz.id) }}" class="btn btn-primary btn-sm">Attempt Quiz</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center">No quizzes scheduled by faculty yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

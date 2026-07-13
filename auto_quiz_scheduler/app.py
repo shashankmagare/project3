@@ -5,9 +5,14 @@ from datetime import datetime, timedelta
 from flask import Flask, render_template, request, redirect, url_for, session, flash, g
 from functools import wraps
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_NAME = os.environ.get(
+    'DATABASE_PATH',
+    os.path.join('/tmp', 'quiz_system.db') if os.environ.get('VERCEL') else os.path.join(BASE_DIR, 'quiz_system.db')
+)
+
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'
-DB_NAME = 'quiz_system.db'
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key')
 
 def get_db():
     conn = sqlite3.connect(DB_NAME)
@@ -281,7 +286,7 @@ def student_dashboard():
     quiz_data = []
     for q in quizzes:
         attempt = conn.execute("SELECT score, max_score FROM attempts WHERE user_id=? AND quiz_id=?", 
-                               (session['user_id'], q['id'])).fetchone()
+                               (g.user_id, q['id'])).fetchone()
         quiz_data.append({
             'quiz': q,
             'attempt': attempt
@@ -295,7 +300,7 @@ def student_dashboard():
 def take_quiz(quiz_id):
     conn = get_db()
     attempt = conn.execute("SELECT * FROM attempts WHERE user_id=? AND quiz_id=?", 
-                           (session['user_id'], quiz_id)).fetchone()
+                           (g.user_id, quiz_id)).fetchone()
     if attempt:
         flash("You have already attempted this quiz.", "warning")
         return redirect(url_for('student_dashboard'))
@@ -314,7 +319,7 @@ def take_quiz(quiz_id):
                 score += 1
                 
         conn.execute("INSERT INTO attempts (user_id, quiz_id, score, max_score) VALUES (?, ?, ?, ?)",
-                     (session['user_id'], quiz_id, score, len(questions)))
+                     (g.user_id, quiz_id, score, len(questions)))
         conn.commit()
         conn.close()
         flash(f"Quiz submitted! Your score is {score}/{len(questions)}", "success")

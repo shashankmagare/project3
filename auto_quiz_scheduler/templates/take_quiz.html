@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-primary mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Take Quiz</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <strong>Warning:</strong> Once started, you must complete the quiz. You can only attempt this quiz once.
+                </div>
+                
+                <form method="POST">
+                    {% for q in questions %}
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <strong>Q{{ loop.index }}.</strong> {{ q.question_text }}
+                        </div>
+                        <div class="card-body">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" id="q{{ q.id }}a" value="A" required>
+                                <label class="form-check-label" for="q{{ q.id }}a">
+                                    {{ q.option_a }}
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" id="q{{ q.id }}b" value="B">
+                                <label class="form-check-label" for="q{{ q.id }}b">
+                                    {{ q.option_b }}
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" id="q{{ q.id }}c" value="C">
+                                <label class="form-check-label" for="q{{ q.id }}c">
+                                    {{ q.option_c }}
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" id="q{{ q.id }}d" value="D">
+                                <label class="form-check-label" for="q{{ q.id }}d">
+                                    {{ q.option_d }}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">No questions found in this quiz.</div>
+                    {% endfor %}
+                    
+                    {% if questions %}
+                    <button type="submit" class="btn btn-success btn-lg w-100" onclick="return confirm('Ready to submit your answers? You cannot change them after submission.')">
+                        Submit Answers
+                    </button>
+                    {% endif %}
+                </form>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

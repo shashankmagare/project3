@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="{{ url_for('faculty_dashboard') }}" class="list-group-item list-group-item-action active">Dashboard</a>
+            <a href="{{ url_for('view_questions') }}" class="list-group-item list-group-item-action">View Questions</a>
+            <a href="{{ url_for('add_question') }}" class="list-group-item list-group-item-action">Add Question</a>
+            <a href="{{ url_for('schedule') }}" class="list-group-item list-group-item-action">Create Schedule</a>
+            <a href="{{ url_for('results') }}" class="list-group-item list-group-item-action">View Results & Marks</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h2>Faculty Dashboard</h2>
+        <p class="lead">Welcome to the Auto Quiz Scheduler System.</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-6 mb-3">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Manage Questions</h5>
+                        <p class="card-text">Upload and manage your question bank.</p>
+                        <a href="{{ url_for('view_questions') }}" class="btn btn-outline-primary btn-sm">View</a>
+                        <a href="{{ url_for('add_question') }}" class="btn btn-primary btn-sm">Add New</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Weekly Quizzes</h5>
+                        <p class="card-text">Auto-generate schedule and view student results.</p>
+                        <a href="{{ url_for('schedule') }}" class="btn btn-primary btn-sm">Create Schedule</a>
+                        <a href="{{ url_for('results') }}" class="btn btn-outline-primary btn-sm">View Analytics</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group mb-3">
+            <a href="{{ url_for('faculty_dashboard') }}" class="list-group-item list-group-item-action">Dashboard</a>
+            <a href="{{ url_for('view_questions') }}" class="list-group-item list-group-item-action">View Questions</a>
+            <a href="{{ url_for('add_question') }}" class="list-group-item list-group-item-action active">Add Question</a>
+            <a href="{{ url_for('schedule') }}" class="list-group-item list-group-item-action">Create Schedule</a>
+            <a href="{{ url_for('results') }}" class="list-group-item list-group-item-action">View Results & Marks</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>Add New Question</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" class="form-control" name="subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="question_text" class="form-label">Question Text</label>
+                        <textarea class="form-control" name="question_text" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Option A</label>
+                            <input type="text" class="form-control" name="option_a" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Option B</label>
+                            <input type="text" class="form-control" name="option_b" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Option C</label>
+                            <input type="text" class="form-control" name="option_c" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Option D</label>
+                            <input type="text" class="form-control" name="option_d" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Correct Answer</label>
+                            <select class="form-select" name="correct_answer" required>
+                                <option value="A">Option A</option>
+                                <option value="B">Option B</option>
+                                <option value="C">Option C</option>
+                                <option value="D">Option D</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Difficulty Level</label>
+                            <select class="form-select" name="difficulty" required>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Question</button>
+                    <a href="{{ url_for('view_questions') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

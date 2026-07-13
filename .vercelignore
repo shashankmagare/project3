@@ -1,0 +1,5 @@
+client/
+server/
+**/target/
+**/__pycache__/
+auto_quiz_scheduler/quiz_system.db
